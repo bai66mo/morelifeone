@@ -1,26 +1,208 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* 简约高级：冷石中性 + 单一松针点缀，少装饰 */
+  --bg: #f2f3f1;
+  --bg-deep: #e8eae6;
+  --ink: #161816;
+  --ink-soft: #6a706a;
+  --line: rgba(22, 24, 22, 0.09);
+  --line-strong: rgba(22, 24, 22, 0.16);
+  --accent: #2a5f52;
+  --accent-deep: #1f4a40;
+  --mint: #2a5f52;
+  --mint-soft: #e7efec;
+  --sand: #f7f7f5;
+  --danger: #9b2c2c;
+  --warn: #8a5a12;
+  --ok: #1f6b4a;
+  --surface: #ffffff;
+  --radius: 2px;
+  --font-display: var(--font-outfit);
+  --font-body: var(--font-noto);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  color: var(--ink);
+  background:
+    linear-gradient(180deg, #f7f8f6 0%, var(--bg) 42%, #eef0ed 100%);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-feature-settings: "kern";
+  letter-spacing: 0.01em;
+}
+
+/* 必须进 base layer，否则会压过 Tailwind 的 text-* */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    transition: border-color 0.2s ease;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    border-color: var(--ink);
+  }
+
+  ::placeholder {
+    color: color-mix(in oklab, var(--ink-soft) 75%, white);
+  }
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 22%, white);
+}
+
+.display {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  letter-spacing: -0.04em;
+  font-weight: 560;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.surface {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  color: var(--sand);
+  padding: 0.65rem 1.25rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  border-radius: var(--radius);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.88;
+}
+
+.btn-primary:disabled {
+  opacity: 0.35;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--ink-soft);
+  padding: 0.65rem 1rem;
+  font-size: 0.8125rem;
+  border-radius: var(--radius);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.btn-ghost:hover {
+  color: var(--ink);
+  background: var(--bg-deep);
+}
+
+.eyebrow {
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.fade-in {
+  animation: fade-up 0.55s ease both;
+}
+
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  border-radius: 0;
+  background: var(--bg-deep);
+  outline: none;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 0;
+  cursor: pointer;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.float-slow {
+  animation: drift 9s ease-in-out infinite;
+}
+
+.pulse-soft {
+  animation: pulse-soft 4s ease-in-out infinite;
 }

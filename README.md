@@ -1,36 +1,22 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MoreLife One
 
-## Getting Started
+AI 驱动的个人发展与趋势决策平台。
 
-First, run the development server:
+## 模块对应
+
+1. **基础档案** `/workspace/setup` — 身份、痛点、可支配时间  
+2. **发展目标** `/workspace/lines` — 职业、目标、阶段性目标、学习风格  
+3. **路径推演** `/workspace/simulate` — 投入/专注度 → 达成周期 + 趋势提醒  
+4. **AI 学习伴侣** `/workspace/companion` — 学习曲线、多维对比、风格适配度  
+5. **今日学习** `/workspace` — 任务执行 + 笔记沉淀  
+6. **趋势动态** `/workspace/radar` — 宏观事件 → 市场价值反馈  
+7. **个人知识库** `/workspace/knowledge` — 概念/做法/踩坑笔记  
+
+## 运行
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+打开 http://localhost:3000 ，点「清空重来」或使用新存储 `morelife-one-v6`。
